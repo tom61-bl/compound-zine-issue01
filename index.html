@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMPOUND ZINE 《复利志》 · ISSUE 01 — 普通人的五级财务阶梯</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162620'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23B8924A'%3EC%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="COMPOUND ZINE 《复利志》创刊号：提炼自即刻高赞实战帖，用 4 个交互式实验室拆解普通人从认知破冰到现金流系统的五级财务阶梯。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5F1E8;
+      --mineral: #EFE9DC;
+      --pine: #162620;
+      --pine-soft: #1E332B;
+      --ink: #1A1C19;
+      --ink-muted: #5C615B;
+      --ink-light: #F5F1E8;
+      --ink-light-muted: #B6C2BA;
+      --forest: #2B6A4F;
+      --forest-bright: #3D946F;
+      --terracotta: #C84B31;
+      --brass: #B8924A;
+      --rule: rgba(26, 28, 25, 0.14);
+      --rule-dark: rgba(245, 241, 232, 0.16);
+
+      --font-display: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+      --font-geo: 'Syne', 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-note: 'Long Cang', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    /* Subtle paper grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Minimalist floating masthead */
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      background: rgba(245, 241, 232, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.3s ease;
+    }
+
+    .masthead-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-en {
+      font-family: var(--font-geo);
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-cn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--forest);
+    }
+
+    .issue-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .nav-anchors {
+      display: none;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-anchors {
+        display: flex;
+      }
+    }
+
+    .nav-anchors a {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-decoration: none;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-anchors a:hover,
+    .nav-anchors a.active {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--forest), var(--brass));
+      transition: width 0.08s linear;
+    }
+
+    /* Full-bleed Editorial Spreads */
+    .spread {
+      position: relative;
+      width: 100%;
+      padding: 5.5rem 1.25rem 4.5rem;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 768px) {
+      .spread {
+        padding: 7rem 2.5rem 6rem;
+      }
+    }
+
+    .spread--paper {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .spread--mineral {
+      background-color: var(--mineral);
+      color: var(--ink);
+    }
+
+    .spread--pine {
+      background-color: var(--pine);
+      color: var(--ink-light);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Oversized bleed typography */
+    .bleed-num {
+      position: absolute;
+      top: 1.5rem;
+      right: -0.04em;
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 24vw, 19rem);
+      line-height: 0.85;
+      color: var(--ink);
+      opacity: 0.045;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .spread--pine .bleed-num {
+      color: var(--ink-light);
+      opacity: 0.055;
+    }
+
+    /* Editorial typography helpers */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 1rem;
+    }
+
+    .spread--pine .kicker {
+      color: var(--brass);
+    }
+
+    .kicker::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 6vw, 4.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+    }
+
+    .lead-copy {
+      font-size: 1.05rem;
+      max-width: 52ch;
+      color: var(--ink-muted);
+      margin: 0 0 1.5rem;
+    }
+
+    .spread--pine .lead-copy {
+      color: var(--ink-light-muted);
+    }
+
+    .editor-note {
+      font-family: var(--font-note);
+      font-size: 1.38rem;
+      line-height: 1.4;
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    .spread--pine .editor-note {
+      color: var(--brass);
+    }
+
+    .source-credit {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      border-left: 2px solid var(--brass);
+      padding-left: 0.75rem;
+      margin-top: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .spread--pine .source-credit {
+      color: var(--ink-light-muted);
+    }
+
+    /* Editorial Grids */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: end;
+      padding-top: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .cover-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 4rem;
+        padding-top: 3.5rem;
+      }
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .asymmetric-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 3.5rem;
+      }
+      .asymmetric-grid--reverse {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    /* Editorial photo frame with film vignette & fallback */
+    .photo-figure {
+      margin: 0;
+      position: relative;
+    }
+
+    .photo-figure--tilted {
+      transform: rotate(-1.2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .photo-figure--tilted:hover {
+      transform: rotate(0deg);
+    }
+
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #253A31 0%, #3E5448 50%, #B8924A 100%);
+      aspect-ratio: 4 / 5;
+      width: 100%;
+    }
+
+    .photo-frame--wide {
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(0.96) saturate(0.84) sepia(0.08);
+      transition: transform 0.6s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(22, 38, 32, 0.28) 100%);
+    }
+
+    .photo-fallback-label {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .photo-frame.is-fallback img {
+      display: none;
+    }
+
+    .photo-frame.is-fallback .photo-fallback-label {
+      display: flex;
+    }
+
+    .photo-caption {
+      margin-top: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.45rem;
+    }
+
+    .spread--pine .photo-caption {
+      color: var(--ink-light-muted);
+      border-top-color: var(--rule-dark);
+    }
+
+    /* Cover Ladder Index */
+    .ladder-strip {
+      margin-top: 3rem;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .ladder-strip {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .ladder-item {
+      padding: 1rem 0.9rem;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .ladder-item {
+        border-bottom: none;
+        border-right: 1px solid var(--rule);
+      }
+      .ladder-item:last-child {
+        border-right: none;
+      }
+    }
+
+    .ladder-item:hover {
+      background: rgba(43, 106, 79, 0.06);
+    }
+
+    .ladder-lvl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .ladder-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0.25rem 0 0.2rem;
+    }
+
+    .ladder-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Interactive Lab Surfaces (No SaaS shadows, crisp editorial lines) */
+    .lab-panel {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 1.75rem 0;
+    }
+
+    .spread--pine .lab-panel {
+      border-top-color: var(--brass);
+      border-bottom-color: var(--rule-dark);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--forest);
+      padding: 0.2rem 0.6rem;
+    }
+
+    .spread--pine .lab-badge {
+      background: var(--brass);
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    .lab-title {
+      font-family: var(--font-geo);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* Editorial Sliders & Buttons */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row--3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .controls-row--2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .spread--pine .control-group label {
+      color: var(--ink-light-muted);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .spread--pine .control-val {
+      color: var(--paper);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(26, 28, 25, 0.18);
+      outline: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .spread--pine input[type="range"] {
+      background: rgba(245, 241, 232, 0.22);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--paper);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .spread--pine input[type="range"]::-webkit-slider-thumb {
+      background: var(--brass);
+      border-color: var(--pine);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .zine-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .zine-btn:hover {
+      border-color: var(--forest);
+    }
+
+    .zine-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .spread--pine .zine-btn {
+      border-color: var(--rule-dark);
+      color: var(--ink-light);
+    }
+
+    .spread--pine .zine-btn:hover {
+      border-color: var(--brass);
+    }
+
+    .spread--pine .zine-btn.is-active {
+      background: var(--brass);
+      color: var(--pine);
+      border-color: var(--brass);
+      font-weight: 600;
+    }
+
+    .zine-btn--alert.is-active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--paper);
+    }
+
+    /* Metric strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--rule);
+    }
+
+    .spread--pine .metric-strip {
+      border-top-color: var(--rule-dark);
+    }
+
+    .metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .spread--pine .metric-label {
+      color: var(--ink-light-muted);
+    }
+
+    .metric-num {
+      font-family: var(--font-geo);
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .text-forest { color: var(--forest); }
+    .spread--pine .text-forest { color: var(--forest-bright); }
+    .text-terracotta { color: var(--terracotta); }
+    .text-brass { color: var(--brass); }
+
+    /* Takeaway callout */
+    .takeaway {
+      margin-top: 1.15rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(43, 106, 79, 0.08);
+      border-left: 3px solid var(--forest);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .spread--pine .takeaway {
+      background: rgba(184, 146, 74, 0.12);
+      border-left-color: var(--brass);
+      color: var(--paper);
+    }
+
+    /* SVG chart container */
+    .svg-stage {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Basket allocation bar */
+    .basket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .basket-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .basket-cell {
+      padding: 0.85rem;
+      border: 1px solid var(--rule);
+      background: rgba(245, 241, 232, 0.55);
+    }
+
+    .basket-cell strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      margin-top: 0.25rem;
+    }
+
+    .cushion-bar-wrap {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cushion-track {
+      height: 8px;
+      width: 100%;
+      background: rgba(26, 28, 25, 0.12);
+      overflow: hidden;
+    }
+
+    .cushion-fill {
+      height: 100%;
+      background: var(--forest);
+      transition: width 0.35s ease;
+    }
+
+    /* Level 2 execution notes */
+    .craft-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    @media (min-width: 768px) {
+      .craft-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .craft-item h4 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--brass);
+      letter-spacing: 0.06em;
+    }
+
+    .craft-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+      line-height: 1.6;
+    }
+
+    /* Level 3 Four Traps & Flow */
+    .trap-detail {
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(200, 75, 49, 0.35);
+      background: rgba(200, 75, 49, 0.06);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .flow-diagram {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Level 4 Bills & Parallel Universe */
+    .bill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .bill-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bill-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--rule-dark);
+      background: rgba(245, 241, 232, 0.04);
+      color: var(--ink-light);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .bill-pill.is-lit {
+      border-color: var(--brass);
+      background: rgba(184, 146, 74, 0.18);
+    }
+
+    .bill-name {
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .bill-cost {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--brass);
+      margin-top: 0.2rem;
+    }
+
+    .universe-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .universe-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .universe-card {
+      padding: 1.25rem;
+      border: 1px solid var(--rule-dark);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .universe-card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-geo);
+      font-size: 1rem;
+      color: var(--brass);
+    }
+
+    .universe-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Action Archive Checklist */
+    .archive-list {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 768px) {
+      .archive-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem 1.75rem;
+      }
+    }
+
+    .archive-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .archive-item.is-done {
+      background: rgba(43, 106, 79, 0.09);
+      border-color: var(--forest);
+    }
+
+    .archive-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .archive-lvl {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--forest);
+      display: block;
+    }
+
+    .archive-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .archive-item.is-done .archive-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .colophon {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Minimalist Floating Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#cover" class="brand">
+        <span class="brand-en">COMPOUND ZINE</span>
+        <span class="brand-cn">《复利志》</span>
+        <span class="issue-tag">ISSUE 01</span>
+      </a>
+      <nav class="nav-anchors" aria-label="章节导航">
+        <a href="#lvl0">LV.0 认知</a>
+        <a href="#lvl1">LV.1 现金流</a>
+        <a href="#lvl2">LV.2 指数定投</a>
+        <a href="#lvl3">LV.3 防守配置</a>
+        <a href="#lvl4">LV.4 系统纪律</a>
+        <a href="#archive">行动档案馆</a>
+      </nav>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- COVER SPREAD -->
+  <section id="cover" class="spread spread--paper">
+    <div class="bleed-num" aria-hidden="true">0→4</div>
+    <div class="container">
+      <div class="cover-grid">
+        <div>
+          <div class="kicker">ISSUE 01 · 2026.12 · 即刻高赞实战精编</div>
+          <h1 class="display-title">普通人的<br />五级财务阶梯</h1>
+          <p class="editor-note">
+            <svg width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true">
+              <path d="M2 14C8 13 15 9 23 3M23 3L16 3M23 3L21 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            从管住手到构建现金流系统，先试算，再下注
+          </p>
+          <p class="lead-copy">
+            摒弃暴富神话与焦虑营销。本期整理自即刻高赞实战经验帖，用 4 个可交互实验室，把储蓄率杠杆、大跌加仓、股债防守与分红现金流算到透明。
+          </p>
+          <div class="source-credit">
+            数据与经验来源：即刻社区高赞原帖（2026-12-09 整理）<br />
+            免责声明：本期内容仅为个人经验整理与数学模型演示，不构成任何投资建议。
+          </div>
+        </div>
+
+        <figure class="photo-figure photo-figure--tilted">
+          <div class="photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=80"
+              alt="米色纸质手账与钢笔静物摄影"
+              loading="eager"
+              onerror="this.parentElement.classList.add('is-fallback')"
+            />
+            <div class="photo-fallback-label">
+              <span>PLATE 01 / COMPOUND ZINE</span>
+              <span>纸质账本与长期主义刻度</span>
+            </div>
+          </div>
+          <figcaption class="photo-caption">
+            <span>FIG 01. 记账与复盘的物理手感</span>
+            <span>ARCHIVAL STILL</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="ladder-strip" aria-label="五级阶梯总览">
+        <a href="#lvl0" class="ladder-item">
+          <div class="ladder-lvl">LEVEL 00</div>
+          <div class="ladder-name">先建立认知</div>
+          <div class="ladder-sub">承认普通人劣势，认清模拟盘与实盘断层</div>
+        </a>
+        <a href="#lvl1" class="ladder-item">
+          <div class="ladder-lvl">LEVEL 01</div>
+          <div class="ladder-name">存钱与现金流</div>
+          <div class="ladder-sub">隔离卡月存 50%，储蓄率+3% 碾压收益+1%</div>
+        </a>
+        <a href="#lvl2" class="ladder-item">
+          <div class="ladder-lvl">LEVEL 02</div>
+          <div class="ladder-name">指数基金定投</div>
+          <div class="ladder-sub">宽基主战场，大跌 25% 储备金加仓</div>
+        </a>
+        <a href="#lvl3" class="ladder-item">
+          <div class="ladder-lvl">LEVEL 03</div>
+          <div class="ladder-name">配置与防守</div>
+          <div class="ladder-sub">避四坑，低 PB 央企红利与 45 岁债股过渡</div>
+        </a>
+        <a href="#lvl4" class="ladder-item">
+          <div class="ladder-lvl">LEVEL 04</div>
+          <div class="ladder-name">大神的系统纪律</div>
+          <div class="ladder-sub">分红覆盖日常账单，复盘照妖镜与安全边际</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPREAD 01: LEVEL 0 -->
+  <section id="lvl0" class="spread spread--paper" style="border-top: 1px solid var(--rule);">
+    <div class="bleed-num" aria-hidden="true">00</div>
+    <div class="container">
+      <div class="asymmetric-grid">
+        <div>
+          <div class="kicker">LEVEL 00 · 新手第一课</div>
+          <h2 class="chapter-title">先承认自己是普通人</h2>
+          <p class="lead-copy">
+            进入市场前先问一句：在智商、信息、资金与精力全面落后专业机构的前提下，凭什么是我赚钱。
+          </p>
+          <p class="lead-copy">
+            赚了想多赚，赔了想捞回，99% 的人跨不过这道人性坎。模拟盘赚到的只是数字，真金白银入场后，心跳频率会直接改写决策。
+          </p>
+
+          <figure class="photo-figure" style="margin-top: 2rem;">
+            <div class="photo-frame photo-frame--wide">
+              <img
+                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80"
+                alt="极简建筑光影几何构图"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              />
+              <div class="photo-fallback-label">
+                <span>PLATE 02 / SCALE &amp; HUMILITY</span>
+                <span>敬畏市场尺度</span>
+              </div>
+            </div>
+            <figcaption class="photo-caption">
+              <span>FIG 02. 在庞大市场结构面前保持克制</span>
+              <span>ARCHITECTURAL STUDY</span>
+            </figcaption>
+          </figure>
+
+          <div class="source-credit">
+            参考原帖：小马宋《为什么不要进股市》（448赞） · 有知有行《投资第一课》（64赞）
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-badge">DIAGNOSTIC · 00</span>
+            <h3 class="lab-title">普通人 vs 机构四维差距与实盘心态断层</h3>
+          </div>
+
+          <!-- Custom SVG 4-Axis Radar -->
+          <div class="svg-stage" style="margin-bottom: 1.5rem;">
+            <svg viewBox="0 0 520 260" role="img" aria-label="普通人与机构在信息、资金、精力、工具四个维度的差距雷达图">
+              <!-- Radar Left -->
+              <g transform="translate(135, 130)">
+                <polygon points="0,-90 90,0 0,90 -90,0" fill="none" stroke="rgba(26,28,25,0.14)" stroke-width="1"/>
+                <polygon points="0,-60 60,0 0,60 -60,0" fill="none" stroke="rgba(26,28,25,0.1)" stroke-width="1"/>
+                <polygon points="0,-30 30,0 0,30 -30,0" fill="none" stroke="rgba(26,28,25,0.1)" stroke-width="1"/>
+                <line x1="0" y1="-90" x2="0" y2="90" stroke="rgba(26,28,25,0.12)"/>
+                <line x1="-90" y1="0" x2="90" y2="0" stroke="rgba(26,28,25,0.12)"/>
+
+                <!-- Institution polygon -->
+                <polygon points="0,-84 82,0 0,78 -80,0" fill="rgba(200,75,49,0.15)" stroke="#C84B31" stroke-width="2"/>
+                <!-- Retail polygon -->
+                <polygon points="0,-24 22,0 0,32 -28,0" fill="rgba(43,106,79,0.28)" stroke="#2B6A4F" stroke-width="2.2"/>
+
+                <!-- Direct Labels -->
+                <text x="0" y="-100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1C19">信息获取</text>
+                <text x="102" y="4" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1C19">资金规模</text>
+                <text x="0" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1C19">盯盘精力</text>
+                <text x="-102" y="4" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1C19">投研工具</text>
+
+                <text x="38" y="-66" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#C84B31" font-weight="600">专业机构</text>
+                <text x="0" y="5" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="10.5" fill="#2B6A4F" font-weight="700">普通人</text>
+              </g>
+
+              <!-- Right side: Heartbeat / Emotion reaction -->
+              <g transform="translate(295, 22)">
+                <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="11" fill="#5C615B" letter-spacing="1">EMOTION VOLATILITY</text>
+                <text id="lvl0ModeTitle" x="0" y="34" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#2B6A4F">模拟盘：冷静如教科书</text>
+                <rect x="0" y="48" width="210" height="150" fill="rgba(26,28,25,0.03)" stroke="rgba(26,28,25,0.12)"/>
+                <line x1="0" y1="123" x2="210" y2="123" stroke="rgba(26,28,25,0.18)" stroke-dasharray="4 4"/>
+                <path id="lvl0EmotionPath" d="M 10 123 Q 55 112 105 124 T 200 118" fill="none" stroke="#2B6A4F" stroke-width="2.5" stroke-linecap="round"/>
+                <text id="lvl0TagTop" x="12" y="68" font-family="JetBrains Mono, monospace" font-size="10" fill="#5C615B">浮盈 +15%：按计划持有</text>
+                <text id="lvl0TagBot" x="12" y="184" font-family="JetBrains Mono, monospace" font-size="10" fill="#5C615B">浮亏 -15%：毫无波澜</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-group" role="group" aria-label="切换模拟盘与实盘心态">
+            <button type="button" class="zine-btn is-active" id="btnPaperTrade">模拟盘状态（虚拟资金）</button>
+            <button type="button" class="zine-btn zine-btn--alert" id="btnRealTrade">切换实盘（半年工资入场）</button>
+          </div>
+
+          <div class="takeaway" id="lvl0Takeaway">
+            模拟盘里人人都是巴菲特。点击切换实盘，看看当账户浮亏等于两个月房租时，手部动作如何变形。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPREAD 02: LEVEL 1 -->
+  <section id="lvl1" class="spread spread--mineral">
+    <div class="bleed-num" aria-hidden="true">01</div>
+    <div class="container">
+      <div class="kicker">LEVEL 01 · 新手实操引擎</div>
+      <h2 class="chapter-title">存钱与现金流：提高 3% 储蓄率，远胜苦研 1% 收益</h2>
+      <p class="lead-copy">
+        发薪日第一动作：工资先转入一张不绑网购、关闭快捷支付的隔离卡，目标月存 50%。备足 6 个月应急存款，是你面对老板不必如履薄冰的底气。
+      </p>
+
+      <div class="asymmetric-grid asymmetric-grid--reverse">
+        <!-- LAB 1 -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-badge">INTERACTIVE LAB 01</span>
+            <h3 class="lab-title">储蓄率 +3% vs 收益率 +1% 十年资产对决</h3>
+          </div>
+
+          <div class="controls-row controls-row--3">
+            <div class="control-group">
+              <label for="l1Income">税后月收入 <span class="control-val" id="l1IncomeVal">¥15,000</span></label>
+              <input id="l1Income" type="range" min="6000" max="50000" step="1000" value="15000" />
+            </div>
+            <div class="control-group">
+              <label for="l1SaveRate">当前储蓄率 <span class="control-val" id="l1SaveRateVal">35%</span></label>
+              <input id="l1SaveRate" type="range" min="10" max="60" step="1" value="35" />
+            </div>
+            <div class="control-group">
+              <label for="l1Return">预期年化收益 <span class="control-val" id="l1ReturnVal">6.0%</span></label>
+              <input id="l1Return" type="range" min="3" max="12" step="0.5" value="6" />
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="lab1Svg" viewBox="0 0 640 280" role="img" aria-label="储蓄率提高3%与收益率提高1%的十年净值曲线对比图">
+              <g id="lab1Grid"></g>
+              <path id="lab1PathBase" fill="none" stroke="rgba(26,28,25,0.35)" stroke-width="2" stroke-dasharray="5 5"/>
+              <path id="lab1PathRet" fill="none" stroke="#B8924A" stroke-width="2.5"/>
+              <path id="lab1PathSave" fill="none" stroke="#2B6A4F" stroke-width="3.2"/>
+              <g id="lab1Labels"></g>
+            </svg>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-box">
+              <span class="metric-label">10年基准终值</span>
+              <span class="metric-num" id="l1OutBase">¥85.6万</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">收益率 +1% 增厚</span>
+              <span class="metric-num text-brass" id="l1OutRet">+¥4.6万</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">储蓄率 +3% 增厚</span>
+              <span class="metric-num text-forest" id="l1OutSave">+¥7.3万</span>
+            </div>
+          </div>
+
+          <div class="takeaway" id="l1Takeaway">
+            在当前参数下，只需把储蓄率多挤出 3%，10 年后比费尽心思多赚 1% 年化收益还多出 ¥2.7万，且零波动风险。
+          </div>
+
+          <!-- Four Baskets + 6-Month Emergency Cushion -->
+          <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-family:var(--font-geo); font-size:0.95rem;">发薪日专款专用四篮子（按当前月薪实时拆分）</strong>
+              <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);">灵活零花固定 ¥200</span>
+            </div>
+            <div class="basket-grid">
+              <div class="basket-cell">
+                <span class="metric-label">隔离储蓄卡（锁快捷）</span>
+                <strong class="text-forest" id="bSave">¥5,250</strong>
+              </div>
+              <div class="basket-cell">
+                <span class="metric-label">生活与还款刚需</span>
+                <strong id="bLiving">¥8,050</strong>
+              </div>
+              <div class="basket-cell">
+                <span class="metric-label">自我学习投资</span>
+                <strong class="text-brass" id="bLearn">¥1,500</strong>
+              </div>
+              <div class="basket-cell">
+                <span class="metric-label">灵活自由支配</span>
+                <strong>¥200</strong>
+              </div>
+            </div>
+            <div class="cushion-bar-wrap">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.76rem;">
+                <span>6 个月应急安全垫目标：<strong id="cushionTarget">¥48,300</strong></span>
+                <span class="text-forest" id="cushionMonths">按当前月存需 9.2 个月攒齐</span>
+              </div>
+              <div class="cushion-track">
+                <div class="cushion-fill" id="cushionFill" style="width: 65%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Editorial Photo -->
+        <div>
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+                alt="晨间咖啡与极简桌面静物"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              />
+              <div class="photo-fallback-label">
+                <span>PLATE 03 / CASHFLOW DISCIPLINE</span>
+                <span>日常消费与物理隔离</span>
+              </div>
+            </div>
+            <figcaption class="photo-caption">
+              <span>FIG 03. 物理隔离储蓄卡，比意志力更可靠</span>
+              <span>DAILY RITUAL</span>
+            </figcaption>
+          </figure>
+          <p class="editor-note" style="margin-top: 1.25rem;">
+            先存后花，而不是花剩了再存
+          </p>
+          <div class="source-credit">
+            参考原帖：沐沐橙存钱规划 · Abby《金钱心理学》笔记（42赞）
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPREAD 03: LEVEL 2 (DARK IMMERSIVE LAB) -->
+  <section id="lvl2" class="spread spread--pine">
+    <div class="bleed-num" aria-hidden="true">02</div>
+    <div class="container">
+      <div class="kicker">LEVEL 02 · 普通人主战场</div>
+      <h2 class="chapter-title">指数基金定投：放弃个股，拥抱宽基与微笑曲线</h2>
+      <p class="lead-copy">
+        绝大多数人长期跑不过标普 500。把精力从选股抽离出来，用 10–20 年视角坚持定投，并在市场大跌 20–30% 时果断动用储备子弹加仓。
+      </p>
+
+      <!-- LAB 2 -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <span class="lab-badge">INTERACTIVE LAB 02</span>
+          <h3 class="lab-title">指数定投与大跌 25% 储备金加仓 20 年模拟器</h3>
+        </div>
+
+        <div class="btn-group" role="group" aria-label="选择组合与大跌加仓策略">
+          <button type="button" class="zine-btn is-active" id="btnPresetAgg">30岁激进版（标普500 50% + 纳指100 40% + 半导体 10%）</button>
+          <button type="button" class="zine-btn" id="btnPresetBal">经典稳健版（标普500 70% + 全球宽基 30%）</button>
+          <button type="button" class="zine-btn" id="btnDipToggle">大跌 -25% 储备加仓：关闭</button>
+        </div>
+
+        <div class="controls-row controls-row--2">
+          <div class="control-group">
+            <label for="l2Monthly">每月定投金额 <span class="control-val" id="l2MonthlyVal">¥4,000</span></label>
+            <input id="l2Monthly" type="range" min="1000" max="20000" step="500" value="4000" />
+          </div>
+          <div class="control-group">
+            <label for="l2Years">长期持有视角 <span class="control-val" id="l2YearsVal">15 年</span></label>
+            <input id="l2Years" type="range" min="5" max="20" step="1" value="15" />
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="lab2Svg" viewBox="0 0 760 290" role="img" aria-label="指数定投与大跌加仓长期资产增长模拟图">
+            <g id="lab2Grid"></g>
+            <path id="lab2Area" fill="rgba(184,146,74,0.12)" stroke="none"/>
+            <path id="lab2CostPath" fill="none" stroke="rgba(245,241,232,0.42)" stroke-width="2" stroke-dasharray="5 5"/>
+            <path id="lab2ValPath" fill="none" stroke="#B8924A" stroke-width="3"/>
+            <g id="lab2Markers"></g>
+            <g id="lab2Labels"></g>
+          </svg>
+        </div>
+
+        <div class="metric-strip">
+          <div class="metric-box">
+            <span class="metric-label">累计投入本金</span>
+            <span class="metric-num" id="l2Principal">¥72.0万</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">期末资产估值</span>
+            <span class="metric-num text-brass" id="l2Final">¥158.4万</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">总回报倍数</span>
+            <span class="metric-num text-forest" id="l2Multiple">2.20x</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">模拟组合参考年化</span>
+            <span class="metric-num" id="l2Cagr">10.2%</span>
+          </div>
+        </div>
+
+        <div class="takeaway" id="l2Takeaway">
+          当前采用「30岁激进版」纯月度定投。点击上方「大跌 -25% 储备加仓」按钮，观察在周期低谷打入储备子弹如何显著拉低平均成本。
+        </div>
+      </div>
+
+      <div class="craft-strip">
+        <div class="craft-item">
+          <h4>01 / 场内 QDII 破限购</h4>
+          <p>场外热门海外指数常限购 100 元，转战场内 ETF 可按计划足额执行定投，长期视角下小幅溢价可被时间平滑。</p>
+        </div>
+        <div class="craft-item">
+          <h4>02 / 佣金万 0.5 免五</h4>
+          <p>定投频率高，提前找客户经理协商低佣与免五，把摩擦成本压到极低，让每一笔复利留在自己账户。</p>
+        </div>
+        <div class="craft-item">
+          <h4>03 / 留足抄底子弹</h4>
+          <p>不停投保证在场，保留 20% 机动储备金专等回撤 20–30% 分批加码，兼顾纪律与赔率。</p>
+        </div>
+      </div>
+
+      <div class="source-credit">
+        参考原帖：七帅投资探索（158赞） · 找影子纳指定投规则
+      </div>
+    </div>
+  </section>
+
+  <!-- SPREAD 04: LEVEL 3 -->
+  <section id="lvl3" class="spread spread--paper">
+    <div class="bleed-num" aria-hidden="true">03</div>
+    <div class="container">
+      <div class="kicker">LEVEL 03 · 资产配置与防守</div>
+      <h2 class="chapter-title">先守住安全垫，再谈进攻</h2>
+      <p class="lead-copy">
+        从人生目标倒推财务目标，用现金流表与资产负债表护住底线。随着年龄增长，逐步向低 PB 央企红利 ETF 与债券倾斜，让波动服从生活节奏。
+      </p>
+
+      <!-- LAB 3 -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <span class="lab-badge">INTERACTIVE LAB 03</span>
+          <h3 class="lab-title">全生命周期股 / 债 / 红利防御盘与避四坑警示器</h3>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div>
+            <div class="control-group" style="margin-bottom: 1.25rem;">
+              <label for="l3Age">拖动当前年龄，观察 45 岁后的稳健切换 <span class="control-val" id="l3AgeVal">32 岁</span></label>
+              <input id="l3Age" type="range" min="25" max="60" step="1" value="32" />
+            </div>
+
+            <div class="svg-stage">
+              <svg id="lab3Svg" viewBox="0 0 420 230" role="img" aria-label="不同年龄段宽基成长、央企红利与债券现金的配置环形图">
+                <g transform="translate(115, 115)">
+                  <circle r="76" fill="none" stroke="rgba(26,28,25,0.08)" stroke-width="26"/>
+                  <circle id="ringGrowth" r="76" fill="none" stroke="#2B6A4F" stroke-width="26" stroke-dasharray="0 478" transform="rotate(-90)"/>
+                  <circle id="ringDiv" r="76" fill="none" stroke="#B8924A" stroke-width="26" stroke-dasharray="0 478" transform="rotate(-90)"/>
+                  <circle id="ringBond" r="76" fill="none" stroke="#1A1C19" stroke-width="26" stroke-dasharray="0 478" transform="rotate(-90)"/>
+                  <text id="ringCenterAge" x="0" y="-4" text-anchor="middle" font-family="Syne, sans-serif" font-size="24" font-weight="800" fill="#1A1C19">32岁</text>
+                  <text id="ringCenterPhase" x="0" y="18" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#5C615B">积累进攻期</text>
+                </g>
+
+                <!-- Direct Legend & Drawdown Meter -->
+                <g transform="translate(225, 34)">
+                  <rect x="0" y="0" width="10" height="10" fill="#2B6A4F"/>
+                  <text x="18" y="9" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#1A1C19">宽基成长指数</text>
+                  <text id="pctGrowth" x="175" y="9" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#2B6A4F">60%</text>
+
+                  <rect x="0" y="30" width="10" height="10" fill="#B8924A"/>
+                  <text x="18" y="39" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#1A1C19">央企红利低波</text>
+                  <text id="pctDiv" x="175" y="39" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#B8924A">25%</text>
+
+                  <rect x="0" y="60" width="10" height="10" fill="#1A1C19"/>
+                  <text x="18" y="69" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#1A1C19">债券与现金垫</text>
+                  <text id="pctBond" x="175" y="69" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1A1C19">15%</text>
+
+                  <!-- Drawdown bar -->
+                  <text x="0" y="114" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5C615B">EST. MAX DRAWDOWN</text>
+                  <rect x="0" y="124" width="175" height="10" fill="rgba(26,28,25,0.1)"/>
+                  <rect id="ddBar" x="0" y="124" width="105" height="10" fill="#C84B31"/>
+                  <text id="ddText" x="0" y="154" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#C84B31">极端回撤约 -27%</text>
+                </g>
+              </svg>
+            </div>
+            <div class="takeaway" id="l3Takeaway">
+              32 岁现金流仍处于上升期，可配置 60% 宽基指数换取长期弹性，搭配 25% 低 PB（&lt;1 倍净资产）央企红利 ETF 缓冲波动。
+            </div>
+          </div>
+
+          <!-- Avoid Four Traps interactive -->
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--terracotta); letter-spacing:0.08em; margin-bottom:0.65rem;">
+              AVOID 4 TRAPS · 点击排查普通人最易踩的四个坑
+            </div>
+            <div class="btn-group" id="trapButtons">
+              <button type="button" class="zine-btn zine-btn--alert is-active" data-trap="0">01 高位追热门</button>
+              <button type="button" class="zine-btn zine-btn--alert" data-trap="1">02 追高估值行业</button>
+              <button type="button" class="zine-btn zine-btn--alert" data-trap="2">03 频繁交易</button>
+              <button type="button" class="zine-btn zine-btn--alert" data-trap="3">04 一次打光子弹</button>
+            </div>
+            <div class="trap-detail" id="trapDetail">
+              <strong>踩坑机制：</strong>情绪最热时冲进题材股，成为短线游资撤退的流动性对手盘。<br />
+              <strong>防守解药：</strong>远离单票博弈，改买一篮子宽基或央企红利 ETF / 港股通央企红利 ETF。
+            </div>
+
+            <div class="flow-diagram">
+              <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted); margin-bottom:0.65rem;">
+                FINANCIAL ARCHITECTURE · 家庭资产防守链路
+              </div>
+              <svg viewBox="0 0 540 94" role="img" aria-label="人生目标到财务目标到两张表再到安全垫的架构流程图">
+                <rect x="2" y="18" width="106" height="54" fill="#EFE9DC" stroke="#1A1C19" stroke-width="1.2"/>
+                <text x="55" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#1A1C19">人生目标</text>
+                <text x="55" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5C615B">买房/教育/退休</text>
+
+                <path d="M108 45 L136 45 M131 40 L137 45 L131 50" fill="none" stroke="#2B6A4F" stroke-width="1.6"/>
+
+                <rect x="140" y="18" width="106" height="54" fill="#EFE9DC" stroke="#1A1C19" stroke-width="1.2"/>
+                <text x="193" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#1A1C19">财务目标</text>
+                <text x="193" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5C615B">金额与时间轴</text>
+
+                <path d="M246 45 L274 45 M269 40 L275 45 L269 50" fill="none" stroke="#2B6A4F" stroke-width="1.6"/>
+
+                <rect x="278" y="18" width="114" height="54" fill="#EFE9DC" stroke="#1A1C19" stroke-width="1.2"/>
+                <text x="335" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#1A1C19">两张财务表</text>
+                <text x="335" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5C615B">现金流+资产负债</text>
+
+                <path d="M392 45 L420 45 M415 40 L421 45 L415 50" fill="none" stroke="#2B6A4F" stroke-width="1.6"/>
+
+                <rect x="424" y="18" width="112" height="54" fill="#2B6A4F"/>
+                <text x="480" y="42" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#F5F1E8">守住安全垫</text>
+                <text x="480" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#EFE9DC">低PB高分红底仓</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="source-credit">
+        参考原帖：笑爷Ocean 避坑指南（189赞） · 靳佳Claire · 七帅
+      </div>
+    </div>
+  </section>
+
+  <!-- SPREAD 05: LEVEL 4 (DARK IMMERSIVE DISCIPLINE) -->
+  <section id="lvl4" class="spread spread--pine">
+    <div class="bleed-num" aria-hidden="true">04</div>
+    <div class="container">
+      <div class="kicker">LEVEL 04 · 系统层面的纪律</div>
+      <h2 class="chapter-title">生存至上：把投资变成稳健的现金流系统</h2>
+      <p class="lead-copy">
+        真正拉长期限的投资者，不碰不懂的个股、区块链与杠杆。他们用分红覆盖生活小账单，并用年度复盘照妖镜剔除侥幸收益。
+      </p>
+
+      <div class="asymmetric-grid">
+        <!-- LAB 4A: Dividend Bill Lighter -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-badge">INTERACTIVE LAB 04A</span>
+            <h3 class="lab-title">分红现金流点亮器（按 4.5% 股息率测算）</h3>
+          </div>
+          <p style="margin:0 0 1rem; font-size:0.88rem; color:var(--ink-light-muted);">
+            点击点亮你想用红利股息永久覆盖的日常账单，直观看到自由现金流的起点：
+          </p>
+
+          <div class="bill-grid" id="billGrid">
+            <button type="button" class="bill-pill is-lit" data-cost="50">
+              <span class="bill-name">手机话费</span>
+              <span class="bill-cost">¥50 / 月</span>
+            </button>
+            <button type="button" class="bill-pill is-lit" data-cost="80">
+              <span class="bill-name">流媒体与软件订阅</span>
+              <span class="bill-cost">¥80 / 月</span>
+            </button>
+            <button type="button" class="bill-pill" data-cost="300">
+              <span class="bill-name">家庭水电网费</span>
+              <span class="bill-cost">¥300 / 月</span>
+            </button>
+            <button type="button" class="bill-pill" data-cost="250">
+              <span class="bill-name">日常地铁通勤</span>
+              <span class="bill-cost">¥250 / 月</span>
+            </button>
+            <button type="button" class="bill-pill" data-cost="450">
+              <span class="bill-name">工作日咖啡茶饮</span>
+              <span class="bill-cost">¥450 / 月</span>
+            </button>
+            <button type="button" class="bill-pill" data-cost="800">
+              <span class="bill-name">周末外食聚餐</span>
+              <span class="bill-cost">¥800 / 月</span>
+            </button>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-box">
+              <span class="metric-label">已点亮月度账单</span>
+              <span class="metric-num text-brass" id="billMonthly">¥130</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">年化所需分红</span>
+              <span class="metric-num" id="billAnnual">¥1,560</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">所需红利本金（4.5%）</span>
+              <span class="metric-num text-forest" id="billCapital">¥3.47万</span>
+            </div>
+          </div>
+
+          <div class="takeaway" id="billTakeaway">
+            只需约 ¥3.47万 红利底仓，每年的股息就能永久替你缴清话费与软件订阅。把抽象的资产变成具象的生活减负，持有定力会倍增。
+          </div>
+        </div>
+
+        <!-- LAB 4B: Annual Review Mirror + Photo -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-badge">INTERACTIVE LAB 04B</span>
+            <h3 class="lab-title">年度复盘照妖镜：剥离运气与投机</h3>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="zine-btn is-active" id="btnMirrorRaw">含追涨投机操作</button>
+            <button type="button" class="zine-btn" id="btnMirrorPure">剔除投机 · 纯指数持有</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="lab4Svg" viewBox="0 0 460 190" role="img" aria-label="年度复盘含投机与纯指数持有收益对比柱状图">
+              <line x1="20" y1="150" x2="440" y2="150" stroke="rgba(245,241,232,0.25)"/>
+              <!-- Bar 1: Index benchmark -->
+              <rect x="60" y="54" width="76" height="96" fill="#2B6A4F"/>
+              <text x="98" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#3D946F">+12.8%</text>
+              <text x="98" y="172" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11.5" fill="#B6C2BA">宽基指数基准</text>
+
+              <!-- Bar 2: User account -->
+              <rect id="mirrorUserBar" x="210" y="106" width="76" height="44" fill="#C84B31"/>
+              <text id="mirrorUserVal" x="248" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#C84B31">+5.8%</text>
+              <text id="mirrorUserLbl" x="248" y="172" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11.5" fill="#B6C2BA">实盘折腾后收益</text>
+
+              <!-- Bar 3: Friction / Loss -->
+              <rect id="mirrorDragBar" x="345" y="150" width="60" height="28" fill="rgba(200,75,49,0.45)"/>
+              <text id="mirrorDragVal" x="375" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#B8924A">-7.0%磨损</text>
+            </svg>
+          </div>
+
+          <div class="takeaway" id="mirrorTakeaway">
+            年底打开对账单做归因：扣掉侥幸押中的妖股，多数人的主动操作完败指数；而扣掉追涨杀跌的投机亏损，纯指数底仓收益反而更高。
+          </div>
+
+          <figure class="photo-figure" style="margin-top: 1.5rem;">
+            <div class="photo-frame photo-frame--wide">
+              <img
+                src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80"
+                alt="深绿松柏森林晨雾光影"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              />
+              <div class="photo-fallback-label">
+                <span>PLATE 04 / LONG-TERM CANOPY</span>
+                <span>复利需要不被打断的生长周期</span>
+              </div>
+            </div>
+            <figcaption class="photo-caption">
+              <span>FIG 04. 功夫在交易之外：税务、养老金与股债周期</span>
+              <span>BOTANICAL ARCHIVE</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="universe-grid">
+        <div class="universe-card">
+          <h4>平行宇宙 A · 回撤 30% 心态不崩</h4>
+          <p>仓位大小以夜间睡得着觉为准。不上杠杆，确保极端熊市来临前无需被迫割肉换生活费。</p>
+        </div>
+        <div class="universe-card">
+          <h4>平行宇宙 B · 收益不及预期仍能前行</h4>
+          <p>把主业现金流、年底个人养老金节税与股债双跌预案纳入全局，永远把生存放在暴利之前。</p>
+        </div>
+      </div>
+
+      <div class="source-credit">
+        参考原帖：Abby · Scientist.krm 实盘复盘 · 有知有行官方系列
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK COVER: ACTION ARCHIVE -->
+  <section id="archive" class="spread spread--paper">
+    <div class="container">
+      <div class="kicker">BACK COVER · ACTION ARCHIVE</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+        <div>
+          <h2 class="chapter-title" style="margin-bottom:0.35rem;">五级阶梯行动档案馆</h2>
+          <p class="lead-copy" style="margin-bottom:0;">勾选你已落地的动作，进度自动保存在本地浏览器。</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <span style="font-family:var(--font-mono); font-size:0.86rem;">已完成 <strong class="text-forest" id="archiveCount">0 / 10</strong></span>
+          <button type="button" class="zine-btn" id="btnResetArchive">重置清单</button>
+        </div>
+      </div>
+
+      <ul class="archive-list" id="archiveList">
+        <li class="archive-item" data-id="a1">
+          <input type="checkbox" id="chk-a1" />
+          <label for="chk-a1"><span class="archive-lvl">LV.0 认知</span><span class="archive-text">写下自己的能力圈边界，明确不碰个股炒作与杠杆</span></label>
+        </li>
+        <li class="archive-item" data-id="a2">
+          <input type="checkbox" id="chk-a2" />
+          <label for="chk-a2"><span class="archive-lvl">LV.1 现金流</span><span class="archive-text">启用一张不绑网购、关闭快捷支付的独立储蓄卡</span></label>
+        </li>
+        <li class="archive-item" data-id="a3">
+          <input type="checkbox" id="chk-a3" />
+          <label for="chk-a3"><span class="archive-lvl">LV.1 安全垫</span><span class="archive-text">算清月度刚性支出，启动 6 个月应急存款计划</span></label>
+        </li>
+        <li class="archive-item" data-id="a4">
+          <input type="checkbox" id="chk-a4" />
+          <label for="chk-a4"><span class="archive-lvl">LV.1 储蓄率</span><span class="archive-text">将下月储蓄率上调 3%，发薪日自动划转</span></label>
+        </li>
+        <li class="archive-item" data-id="a5">
+          <input type="checkbox" id="chk-a5" />
+          <label for="chk-a5"><span class="archive-lvl">LV.2 降磨损</span><span class="archive-text">核查证券账户佣金，协商万 0.5 免五并了解场内 QDII</span></label>
+        </li>
+        <li class="archive-item" data-id="a6">
+          <input type="checkbox" id="chk-a6" />
+          <label for="chk-a6"><span class="archive-lvl">LV.2 定投规则</span><span class="archive-text">设定宽基指数定投日，并单独预留 20% 大跌加仓金</span></label>
+        </li>
+        <li class="archive-item" data-id="a7">
+          <input type="checkbox" id="chk-a7" />
+          <label for="chk-a7"><span class="archive-lvl">LV.3 财务两张表</span><span class="archive-text">盘点一次家庭资产负债表与年度现金流表</span></label>
+        </li>
+        <li class="archive-item" data-id="a8">
+          <input type="checkbox" id="chk-a8" />
+          <label for="chk-a8"><span class="archive-lvl">LV.3 防守底仓</span><span class="archive-text">按年龄检视股债比例，研究低 PB 央企红利类 ETF</span></label>
+        </li>
+        <li class="archive-item" data-id="a9">
+          <input type="checkbox" id="chk-a9" />
+          <label for="chk-a9"><span class="archive-lvl">LV.4 分红目标</span><span class="archive-text">设定第一笔用股息覆盖的生活小账单（如话费/订阅）</span></label>
+        </li>
+        <li class="archive-item" data-id="a10">
+          <input type="checkbox" id="chk-a10" />
+          <label for="chk-a10"><span class="archive-lvl">LV.4 年度照妖镜</span><span class="archive-text">在日历中固定年底复盘日，同步核对税务与养老金规划</span></label>
+        </li>
+      </ul>
+
+      <footer class="colophon">
+        <div>
+          <strong>COMPOUND ZINE 《复利志》 · ISSUE 01</strong><br />
+          延伸阅读：《金钱心理学》 · 有知有行《投资第一课》 · 巴菲特致股东信
+        </div>
+        <div>
+          整理自即刻高赞实战帖（2026-12-09）<br />
+          仅供学习与个人复盘使用，不构成任何证券投资建议。
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Scroll progress & active nav */
+      const progressFill = document.getElementById('progressFill');
+      const navLinks = Array.from(document.querySelectorAll('.nav-anchors a'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + '%';
+
+        let currentId = '';
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.38) currentId = '#' + sec.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === currentId));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* 2. Level 0: Paper vs Real trading emotion toggle */
+      const btnPaper = document.getElementById('btnPaperTrade');
+      const btnReal = document.getElementById('btnRealTrade');
+      const lvl0Title = document.getElementById('lvl0ModeTitle');
+      const lvl0Path = document.getElementById('lvl0EmotionPath');
+      const lvl0Top = document.getElementById('lvl0TagTop');
+      const lvl0Bot = document.getElementById('lvl0TagBot');
+      const lvl0Takeaway = document.getElementById('lvl0Takeaway');
+
+      function setLvl0Mode(isReal) {
+        btnPaper.classList.toggle('is-active', !isReal);
+        btnReal.classList.toggle('is-active', isReal);
+        if (!isReal) {
+          lvl0Title.textContent = '模拟盘：冷静如教科书';
+          lvl0Title.setAttribute('fill', '#2B6A4F');
+          lvl0Path.setAttribute('d', 'M 10 123 Q 55 112 105 124 T 200 118');
+          lvl0Path.setAttribute('stroke', '#2B6A4F');
+          lvl0Top.textContent = '浮盈 +15%：按计划持有';
+          lvl0Bot.textContent = '浮亏 -15%：毫无波澜';
+          lvl0Takeaway.textContent = '模拟盘里人人都是巴菲特。点击切换实盘，看看当账户浮亏等于两个月房租时，手部动作如何变形。';
+        } else {
+          lvl0Title.textContent = '实盘：心跳接管大脑';
+          lvl0Title.setAttribute('fill', '#C84B31');
+          lvl0Path.setAttribute('d', 'M 10 123 L 40 72 L 68 175 L 98 62 L 130 182 L 165 86 L 200 176');
+          lvl0Path.setAttribute('stroke', '#C84B31');
+          lvl0Top.textContent = '浮盈 +15%：贪婪加杠杆追高';
+          lvl0Bot.textContent = '浮亏 -15%：彻夜难眠底部割肉';
+          lvl0Takeaway.textContent = '真金白银入场后，99% 的人都会陷入「赚了想多赚、赔了想捞回」。承认自己是普通人，是走向系统化投资的第一步。';
+        }
+      }
+      btnPaper.addEventListener('click', () => setLvl0Mode(false));
+      btnReal.addEventListener('click', () => setLvl0Mode(true));
+
+      /* 3. Lab 1: Savings Rate +3% vs Return +1% (10 Years) + 4 Baskets */
+      const l1Income = document.getElementById('l1Income');
+      const l1SaveRate = document.getElementById('l1SaveRate');
+      const l1Return = document.getElementById('l1Return');
+
+      function fvMonthly(pmt, annualRate, years) {
+        const r = annualRate / 12;
+        const n = years * 12;
+        if (r === 0) return pmt * n;
+        return pmt * ((Math.pow(1 + r, n) - 1) / r);
+      }
+
+      function fmtWan(num) {
+        return '¥' + (num / 10000).toFixed(1) + '万';
+      }
+
+      function updateLab1() {
+        const inc = Number(l1Income.value);
+        const sr = Number(l1SaveRate.value) / 100;
+        const ret = Number(l1Return.value) / 100;
+
+        document.getElementById('l1IncomeVal').textContent = '¥' + inc.toLocaleString('zh-CN');
+        document.getElementById('l1SaveRateVal').textContent = Math.round(sr * 100) + '%';
+        document.getElementById('l1ReturnVal').textContent = (ret * 100).toFixed(1) + '%';
+
+        const pmtBase = inc * sr;
+        const pmtPlus = inc * (sr + 0.03);
+
+        const ptsBase = [];
+        const ptsRet = [];
+        const ptsSave = [];
+        for (let y = 0; y <= 10; y++) {
+          ptsBase.push(fvMonthly(pmtBase, ret, y));
+          ptsRet.push(fvMonthly(pmtBase, ret + 0.01, y));
+          ptsSave.push(fvMonthly(pmtPlus, ret, y));
+        }
+
+        const maxVal = Math.max(ptsSave[10], ptsRet[10]) * 1.12;
+        const padL = 52, padR = 128, padT = 24, padB = 34;
+        const w = 640 - padL - padR;
+        const h = 280 - padT - padB;
+
+        const toX = y => padL + (y / 10) * w;
+        const toY = v => padT + h - (v / maxVal) * h;
+
+        const buildPath = arr => arr.map((v, i) => (i === 0 ? 'M' : 'L') + toX(i).toFixed(1) + ' ' + toY(v).toFixed(1)).join(' ');
+
+        document.getElementById('lab1PathBase').setAttribute('d', buildPath(ptsBase));
+        document.getElementById('lab1PathRet').setAttribute('d', buildPath(ptsRet));
+        document.getElementById('lab1PathSave').setAttribute('d', buildPath(ptsSave));
+
+        let gridSvg = '';
+        for (let i = 0; i <= 4; i++) {
+          const val = (maxVal / 4) * i;
+          const y = toY(val);
+          gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + w}" y2="${y.toFixed(1)}" stroke="rgba(26,28,25,0.1)"/>`;
+          gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#5C615B">${Math.round(val / 10000)}w</text>`;
+        }
+        for (let yr = 0; yr <= 10; yr += 2) {
+          gridSvg += `<text x="${toX(yr).toFixed(1)}" y="${280 - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5C615B">Y${yr}</text>`;
+        }
+        document.getElementById('lab1Grid').innerHTML = gridSvg;
+
+        // Direct labels avoiding overlap
+        const ySaveEnd = toY(ptsSave[10]);
+        let yRetEnd = toY(ptsRet[10]);
+        let yBaseEnd = toY(ptsBase[10]);
+        if (Math.abs(yRetEnd - ySaveEnd) < 16) yRetEnd = ySaveEnd + 16;
+        if (Math.abs(yBaseEnd - yRetEnd) < 16) yBaseEnd = yRetEnd + 16;
+
+        document.getElementById('lab1Labels').innerHTML = `
+          <circle cx="${toX(10)}" cy="${ySaveEnd.toFixed(1)}" r="4" fill="#2B6A4F"/>
+          <text x="${toX(10) + 8}" y="${(ySaveEnd + 4).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#2B6A4F">储蓄+3% ${fmtWan(ptsSave[10])}</text>
+          <circle cx="${toX(10)}" cy="${toY(ptsRet[10]).toFixed(1)}" r="3.5" fill="#B8924A"/>
+          <text x="${toX(10) + 8}" y="${(yRetEnd + 4).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="11" fill="#9A7634">收益+1% ${fmtWan(ptsRet[10])}</text>
+          <text x="${toX(10) + 8}" y="${(yBaseEnd + 4).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5C615B">基准 ${fmtWan(ptsBase[10])}</text>
+        `;
+
+        const diffRet = ptsRet[10] - ptsBase[10];
+        const diffSave = ptsSave[10] - ptsBase[10];
+        document.getElementById('l1OutBase').textContent = fmtWan(ptsBase[10]);
+        document.getElementById('l1OutRet').textContent = '+' + fmtWan(diffRet);
+        document.getElementById('l1OutSave').textContent = '+' + fmtWan(diffSave);
+
+        const gap = diffSave - diffRet;
+        const takeaway = document.getElementById('l1Takeaway');
+        if (gap >= 0) {
+          takeaway.textContent = `在当前参数下，把储蓄率多挤出 3%，10 年后比苦研多赚 1% 年化收益还多出 ${fmtWan(gap)}，且完全不依赖市场行情。`;
+        } else {
+          takeaway.textContent = `当你的储蓄率已高达 ${Math.round(sr * 100)}% 时，复利基数变厚，收益率 +1% 开始显现威力，此刻进入第 2 级指数定投正当时。`;
+        }
+
+        // 4 Baskets
+        const saveAmt = Math.round(inc * sr);
+        const flexAmt = 200;
+        const learnAmt = Math.round(inc * 0.1);
+        const livingAmt = Math.max(0, inc - saveAmt - learnAmt - flexAmt);
+
+        document.getElementById('bSave').textContent = '¥' + saveAmt.toLocaleString('zh-CN');
+        document.getElementById('bLiving').textContent = '¥' + livingAmt.toLocaleString('zh-CN');
+        document.getElementById('bLearn').textContent = '¥' + learnAmt.toLocaleString('zh-CN');
+
+        const cushionTarget = livingAmt * 6;
+        const monthsNeeded = saveAmt > 0 ? cushionTarget / saveAmt : 99;
+        document.getElementById('cushionTarget').textContent = '¥' + cushionTarget.toLocaleString('zh-CN');
+        document.getElementById('cushionMonths').textContent = `按当前月存需 ${monthsNeeded.toFixed(1)} 个月攒齐`;
+        const fillPct = Math.min(100, Math.max(12, (12 / Math.max(3, monthsNeeded)) * 55));
+        document.getElementById('cushionFill').style.width = fillPct.toFixed(0) + '%';
+      }
+
+      [l1Income, l1SaveRate, l1Return].forEach(el => el.addEventListener('input', updateLab1));
+      updateLab1();
+
+      /* 4. Lab 2: Index DCA + -25% Dip Reserve Simulator */
+      let l2Preset = 'agg'; // 'agg' or 'bal'
+      let l2DipEnabled = false;
+      const btnPresetAgg = document.getElementById('btnPresetAgg');
+      const btnPresetBal = document.getElementById('btnPresetBal');
+      const btnDipToggle = document.getElementById('btnDipToggle');
+      const l2Monthly = document.getElementById('l2Monthly');
+      const l2Years = document.getElementById('l2Years');
+
+      // Deterministic realistic market cycle multipliers (annualized swings with 2 deep -25% dips)
+      const cycleShocks = [0, 0.08, -0.04, -0.26, 0.18, 0.14, 0.06, -0.08, 0.16, 0.11, -0.25, 0.22, 0.15, 0.09, -0.05, 0.14, 0.12, 0.07, -0.10, 0.16, 0.11];
+
+      function updateLab2() {
+        const monthly = Number(l2Monthly.value);
+        const years = Number(l2Years.value);
+        document.getElementById('l2MonthlyVal').textContent = '¥' + monthly.toLocaleString('zh-CN');
+        document.getElementById('l2YearsVal').textContent = years + ' 年';
+
+        const baseDrift = l2Preset === 'agg' ? 0.058 : 0.044;
+        const volScale = l2Preset === 'agg' ? 1.15 : 0.85;
+
+        let nav = 1.0;
+        let shares = 0;
+        let invested = 0;
+        const vals = [0];
+        const costs = [0];
+        const dipYears = [];
+
+        for (let y = 1; y <= years; y++) {
+          const shock = cycleShocks[y] * volScale;
+          const annualReturn = baseDrift + shock;
+          const midNav = Math.max(0.55, nav * (1 + annualReturn * 0.55));
+          nav = Math.max(0.55, nav * (1 + annualReturn));
+
+          const yearlyContrib = monthly * 12;
+          shares += yearlyContrib / midNav;
+          invested += yearlyContrib;
+
+          // Deep dip -25% trigger
+          if (cycleShocks[y] <= -0.24) {
+            dipYears.push(y);
+            if (l2DipEnabled) {
+              const extra = monthly * 6; // 6 months reserve deployed
+              shares += extra / nav;
+              invested += extra;
+            }
+          }
+
+          vals.push(shares * nav);
+          costs.push(invested);
+        }
+
+        const finalVal = vals[years];
+        const multiple = invested > 0 ? finalVal / invested : 1;
+        const approxCagr = ((Math.pow(multiple, 1 / Math.max(1, years * 0.55)) - 1) * 100);
+
+        const padL = 56, padR = 115, padT = 26, padB = 34;
+        const w = 760 - padL - padR;
+        const h = 290 - padT - padB;
+        const maxV = Math.max(finalVal, invested) * 1.14;
+
+        const toX = y => padL + (y / years) * w;
+        const toY = v => padT + h - (v / maxV) * h;
+
+        const valD = vals.map((v, i) => (i === 0 ? 'M' : 'L') + toX(i).toFixed(1) + ' ' + toY(v).toFixed(1)).join(' ');
+        const costD = costs.map((v, i) => (i === 0 ? 'M' : 'L') + toX(i).toFixed(1) + ' ' + toY(v).toFixed(1)).join(' ');
+        const areaD = valD + ` L ${toX(years).toFixed(1)} ${(padT + h).toFixed(1)} L ${toX(0).toFixed(1)} ${(padT + h).toFixed(1)} Z`;
+
+        document.getElementById('lab2ValPath').setAttribute('d', valD);
+        document.getElementById('lab2CostPath').setAttribute('d', costD);
+        document.getElementById('lab2Area').setAttribute('d', areaD);
+
+        let grid = '';
+        for (let i = 0; i <= 4; i++) {
+          const v = (maxV / 4) * i;
+          const y = toY(v);
+          grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + w}" y2="${y.toFixed(1)}" stroke="rgba(245,241,232,0.1)"/>`;
+          grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#B6C2BA">${Math.round(v / 10000)}w</text>`;
+        }
+        const step = years > 12 ? 3 : 2;
+        for (let yr = 0; yr <= years; yr += step) {
+          grid += `<text x="${toX(yr).toFixed(1)}" y="${290 - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B6C2BA">第${yr}年</text>`;
+        }
+        document.getElementById('lab2Grid').innerHTML = grid;
+
+        let markers = '';
+        dipYears.forEach(dy => {
+          const cx = toX(dy).toFixed(1);
+          const cy = toY(vals[dy]).toFixed(1);
+          markers += `<circle cx="${cx}" cy="${cy}" r="${l2DipEnabled ? 6 : 4}" fill="${l2DipEnabled ? '#3D946F' : '#C84B31'}" stroke="#162620" stroke-width="2"/>`;
+          markers += `<text x="${cx}" y="${(toY(vals[dy]) - 12).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${l2DipEnabled ? '#3D946F' : '#C84B31'}">${l2DipEnabled ? '大跌加仓' : '大跌-25%'}</text>`;
+        });
+        document.getElementById('lab2Markers').innerHTML = markers;
+
+        document.getElementById('lab2Labels').innerHTML = `
+          <text x="${toX(years) + 8}" y="${(toY(finalVal) + 4).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#B8924A">资产 ${fmtWan(finalVal)}</text>
+          <text x="${toX(years) + 8}" y="${(toY(invested) + 4).toFixed(1)}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#B6C2BA">本金 ${fmtWan(invested)}</text>
+        `;
+
+        document.getElementById('l2Principal').textContent = fmtWan(invested);
+        document.getElementById('l2Final').textContent = fmtWan(finalVal);
+        document.getElementById('l2Multiple').textContent = multiple.toFixed(2) + 'x';
+        document.getElementById('l2Cagr').textContent = approxCagr.toFixed(1) + '%';
+
+        const presetLabel = l2Preset === 'agg' ? '30岁激进版' : '经典稳健版';
+        document.getElementById('l2Takeaway').textContent = l2DipEnabled
+          ? `已开启「大跌 -25% 储备加仓」。在 ${years} 年周期中，逢深跌果断投入储备金，使 ${presetLabel} 期末估值跃升至 ${fmtWan(finalVal)}（回报 ${multiple.toFixed(2)} 倍）。`
+          : `当前为 ${presetLabel} 机械月定投。拉长至 10–20 年视角后，中途 -25% 回调只是收集便宜筹码的窗口，试试点亮上方加仓开关。`;
+      }
+
+      btnPresetAgg.addEventListener('click', () => {
+        l2Preset = 'agg';
+        btnPresetAgg.classList.add('is-active');
+        btnPresetBal.classList.remove('is-active');
+        updateLab2();
+      });
+      btnPresetBal.addEventListener('click', () => {
+        l2Preset = 'bal';
+        btnPresetBal.classList.add('is-active');
+        btnPresetAgg.classList.remove('is-active');
+        updateLab2();
+      });
+      btnDipToggle.addEventListener('click', () => {
+        l2DipEnabled = !l2DipEnabled;
+        btnDipToggle.classList.toggle('is-active', l2DipEnabled);
+        btnDipToggle.textContent = l2DipEnabled ? '大跌 -25% 储备加仓：已开启' : '大跌 -25% 储备加仓：关闭';
+        updateLab2();
+      });
+      [l2Monthly, l2Years].forEach(el => el.addEventListener('input', updateLab2));
+      updateLab2();
+
+      /* 5. Lab 3: Lifecycle Allocation & 4 Traps */
+      const l3Age = document.getElementById('l3Age');
+      const C = 2 * Math.PI * 76; // ~477.52
+
+      function updateLab3() {
+        const age = Number(l3Age.value);
+        document.getElementById('l3AgeVal').textContent = age + ' 岁';
+        document.getElementById('ringCenterAge').textContent = age + '岁';
+
+        let growth, div, bond, phase;
+        if (age < 35) {
+          growth = Math.round(70 - (age - 25) * 1.2);
+          div = 20;
+          bond = 100 - growth - div;
+          phase = '积累进攻期';
+        } else if (age < 45) {
+          growth = Math.round(58 - (age - 35) * 1.8);
+          div = Math.round(22 + (age - 35) * 0.9);
+          bond = 100 - growth - div;
+          phase = '均衡爬坡期';
+        } else {
+          growth = Math.max(15, Math.round(38 - (age - 45) * 1.5));
+          div = Math.min(42, Math.round(32 + (age - 45) * 0.6));
+          bond = 100 - growth - div;
+          phase = '稳健防守期';
+        }
+
+        const lenG = (growth / 100) * C;
+        const lenD = (div / 100) * C;
+        const lenB = (bond / 100) * C;
+
+        const rG = document.getElementById('ringGrowth');
+        const rD = document.getElementById('ringDiv');
+        const rB = document.getElementById('ringBond');
+
+        rG.setAttribute('stroke-dasharray', `${lenG.toFixed(1)} ${C.toFixed(1)}`);
+        rG.setAttribute('stroke-dashoffset', '0');
+
+        rD.setAttribute('stroke-dasharray', `${lenD.toFixed(1)} ${C.toFixed(1)}`);
+        rD.setAttribute('stroke-dashoffset', (-lenG).toFixed(1));
+
+        rB.setAttribute('stroke-dasharray', `${lenB.toFixed(1)} ${C.toFixed(1)}`);
+        rB.setAttribute('stroke-dashoffset', (-(lenG + lenD)).toFixed(1));
+
+        document.getElementById('ringCenterPhase').textContent = phase;
+        document.getElementById('pctGrowth').textContent = growth + '%';
+        document.getElementById('pctDiv').textContent = div + '%';
+        document.getElementById('pctBond').textContent = bond + '%';
+
+        const estDd = Math.round(growth * 0.36 + div * 0.16 + bond * 0.04);
+        document.getElementById('ddBar').setAttribute('width', Math.min(175, estDd * 4.5).toFixed(0));
+        document.getElementById('ddText').textContent = `极端回撤约 -${estDd}%`;
+
+        document.getElementById('l3Takeaway').textContent = age >= 45
+          ? `${age} 岁已进入稳健防守期：债券与央企红利低波合计占 ${div + bond}%，把极端回撤压在 -${estDd}% 左右，优先守护家庭安全垫。`
+          : `${age} 岁处于${phase}：宽基成长占 ${growth}% 博取复利弹性，搭配 ${div}% 低 PB（<1倍净资产）高分红央企 ETF 平滑颠簸。`;
+      }
+      l3Age.addEventListener('input', updateLab3);
+      updateLab3();
+
+      const trapData = [
+        '<strong>踩坑机制：</strong>情绪最热时冲进题材股，成为短线游资撤退的流动性对手盘。<br /><strong>防守解药：</strong>远离单票博弈，改买一篮子宽基或央企红利 ETF / 港股通央企红利 ETF。',
+        '<strong>踩坑机制：</strong>在行业景气顶点追高估值赛道，产业资本与大股东恰在此时高位减持。<br /><strong>防守解药：</strong>锚定低 PB（<1 倍净资产国企无法低于净资产减持）与稳定股息率。',
+        '<strong>踩坑机制：</strong>高频买卖看似勤奋，实则被手续费、印花税与滑点持续抽血。<br /><strong>防守解药：</strong>减少盯盘频次，谈妥万 0.5 免五后严格按月定投。',
+        '<strong>踩坑机制：</strong>刚有点浮盈便一次性满仓梭哈，遇到 25% 回调彻底丧失加仓底气。<br /><strong>防守解药：</strong>分批建仓，永远留出一笔应急现金与 20% 机动加仓子弹。'
+      ];
+      const trapBtns = Array.from(document.querySelectorAll('#trapButtons button'));
+      const trapDetail = document.getElementById('trapDetail');
+      trapBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          trapBtns.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          trapDetail.innerHTML = trapData[Number(btn.dataset.trap)];
+        });
+      });
+
+      /* 6. Lab 4A: Dividend Bill Lighter */
+      const billPills = Array.from(document.querySelectorAll('#billGrid .bill-pill'));
+      function updateBills() {
+        let monthly = 0;
+        let count = 0;
+        billPills.forEach(p => {
+          if (p.classList.contains('is-lit')) {
+            monthly += Number(p.dataset.cost);
+            count++;
+          }
+        });
+        const annual = monthly * 12;
+        const capital = annual / 0.045;
+        document.getElementById('billMonthly').textContent = '¥' + monthly.toLocaleString('zh-CN');
+        document.getElementById('billAnnual').textContent = '¥' + annual.toLocaleString('zh-CN');
+        document.getElementById('billCapital').textContent = capital >= 10000 ? '¥' + (capital / 10000).toFixed(2) + '万' : '¥' + Math.round(capital).toLocaleString('zh-CN');
+        document.getElementById('billTakeaway').textContent = count === 0
+          ? '点选上方任意日常账单，看看需要多少红利底仓才能让股息替你永久买单。'
+          : `已点亮 ${count} 项日常账单（月均 ¥${monthly}）。按 4.5% 股息率测算，攒下 ${capital >= 10000 ? '¥' + (capital / 10000).toFixed(2) + '万' : '¥' + Math.round(capital)} 红利底仓即可由资产自动覆盖。`;
+      }
+      billPills.forEach(p => {
+        p.addEventListener('click', () => {
+          p.classList.toggle('is-lit');
+          updateBills();
+        });
+      });
+      updateBills();
+
+      /* 7. Lab 4B: Annual Review Mirror */
+      const btnMirrorRaw = document.getElementById('btnMirrorRaw');
+      const btnMirrorPure = document.getElementById('btnMirrorPure');
+      const mBar = document.getElementById('mirrorUserBar');
+      const mVal = document.getElementById('mirrorUserVal');
+      const mLbl = document.getElementById('mirrorUserLbl');
+      const dBar = document.getElementById('mirrorDragBar');
+      const dVal = document.getElementById('mirrorDragVal');
+      const mTake = document.getElementById('mirrorTakeaway');
+
+      function setMirror(isPure) {
+        btnMirrorRaw.classList.toggle('is-active', !isPure);
+        btnMirrorPure.classList.toggle('is-active', isPure);
+        if (!isPure) {
+          mBar.setAttribute('y', '106');
+          mBar.setAttribute('height', '44');
+          mBar.setAttribute('fill', '#C84B31');
+          mVal.setAttribute('y', '96');
+          mVal.setAttribute('fill', '#C84B31');
+          mVal.textContent = '+5.8%';
+          mLbl.textContent = '实盘折腾后收益';
+          dBar.setAttribute('height', '28');
+          dBar.setAttribute('fill', 'rgba(200,75,49,0.45)');
+          dVal.textContent = '-7.0%磨损';
+          mTake.textContent = '年底打开对账单做归因：扣掉侥幸押中的妖股，多数人的主动操作完败指数；高频换手与追涨杀跌吃掉了大半收益。';
+        } else {
+          mBar.setAttribute('y', '48');
+          mBar.setAttribute('height', '102');
+          mBar.setAttribute('fill', '#B8924A');
+          mVal.setAttribute('y', '38');
+          mVal.setAttribute('fill', '#B8924A');
+          mVal.textContent = '+13.4%';
+          mLbl.textContent = '剔除投机·纯底仓';
+          dBar.setAttribute('height', '4');
+          dBar.setAttribute('fill', 'rgba(61,148,111,0.5)');
+          dVal.textContent = '极低摩擦';
+          mTake.textContent = '年度复盘照妖镜的真相：把追热点、买消息的投机记录全部删掉，只留宽基定投 + 红利底仓，收益反而跑赢基准。';
+        }
+      }
+      btnMirrorRaw.addEventListener('click', () => setMirror(false));
+      btnMirrorPure.addEventListener('click', () => setMirror(true));
+
+      /* 8. Action Archive localStorage persistence */
+      const STORAGE_KEY = 'compound_zine_issue01_checklist_v1';
+      const archiveItems = Array.from(document.querySelectorAll('#archiveList .archive-item'));
+      const archiveCount = document.getElementById('archiveCount');
+
+      function loadArchive() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) {
+          saved = {};
+        }
+        archiveItems.forEach(item => {
+          const id = item.dataset.id;
+          const chk = item.querySelector('input[type="checkbox"]');
+          const checked = Boolean(saved[id]);
+          chk.checked = checked;
+          item.classList.toggle('is-done', checked);
+        });
+        renderArchiveCount();
+      }
+
+      function saveArchive() {
+        const state = {};
+        archiveItems.forEach(item => {
+          const chk = item.querySelector('input[type="checkbox"]');
+          state[item.dataset.id] = chk.checked;
+          item.classList.toggle('is-done', chk.checked);
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        renderArchiveCount();
+      }
+
+      function renderArchiveCount() {
+        const done = archiveItems.filter(i => i.querySelector('input').checked).length;
+        archiveCount.textContent = `${done} / ${archiveItems.length}`;
+      }
+
+      archiveItems.forEach(item => {
+        const chk = item.querySelector('input[type="checkbox"]');
+        chk.addEventListener('change', saveArchive);
+      });
+
+      document.getElementById('btnResetArchive').addEventListener('click', () => {
+        archiveItems.forEach(item => {
+          item.querySelector('input[type="checkbox"]').checked = false;
+        });
+        saveArchive();
+      });
+
+      loadArchive();
+    })();
+  </script>
+</body>
+</html>
